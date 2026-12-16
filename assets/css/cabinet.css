@@ -411,3 +411,27 @@ body {
         letter-spacing: 0.03em;
     }
 }
+
+/* How It Works card alignment */
+
+.wrapper.style2 .cabinet-cards > article {
+    margin: 0 !important;
+    align-self: stretch;
+    height: 100%;
+    box-sizing: border-box;
+}
+
+.wrapper.style2 .cabinet-cards article h3 {
+    min-height: 2.8em;
+    line-height: 1.4;
+}
+
+.wrapper.style2 .cabinet-cards article p {
+    margin: 0;
+}
+
+@media screen and (max-width: 736px) {
+    .wrapper.style2 .cabinet-cards article h3 {
+        min-height: 0;
+    }
+}
