@@ -199,11 +199,22 @@ body {
 .cabinet-cards {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: stretch;
     gap: 1.5em;
     margin: 2.4em 0;
 }
 
-.cabinet-cards article {
+.cabinet-cards > article,
+.cabinet-cards > article:last-child {
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    align-self: stretch;
+    width: 100%;
+    height: auto;
+    min-width: 0;
+    min-height: 0;
+    margin: 0 !important;
     padding: 1.9em 1.3em;
     border: 1px solid #b8aea4;
     text-align: left;
@@ -215,6 +226,11 @@ body {
 
 .cabinet-cards article p {
     font-size: 0.98em;
+    margin-bottom: 0.8em;
+}
+
+.cabinet-cards article p:last-child {
+    margin-bottom: 0;
 }
 
 .number {
@@ -226,7 +242,7 @@ body {
 .money {
     font-family: Georgia, serif;
     font-size: 2.1em !important;
-    margin: 0;
+    margin: 0 !important;
     color: #70583e;
 }
 
@@ -236,6 +252,25 @@ body {
 
 .center {
     text-align: center;
+}
+
+/* PRIZES & FEEDBACK */
+
+#contest-prizes .cabinet-cards article .prize-extra {
+    border-top: 1px solid rgba(56, 51, 49, 0.2);
+    padding-top: 0.9em;
+    margin-top: auto;
+    margin-bottom: 0;
+}
+
+#contest-prizes .prize-note {
+    margin-top: 1.5em;
+    margin-bottom: 0.6em;
+}
+
+#contest-prizes .prize-link {
+    margin-top: 0;
+    margin-bottom: 0;
 }
 
 /* SAMPLE PROMPTS AND NOTICES */
@@ -304,6 +339,17 @@ body {
     color: var(--ivory) !important;
 }
 
+/* INTRO TITLE SHADOW */
+
+#intro > .title {
+    box-shadow: none;
+}
+
+#intro > .title::before,
+#intro > .title::after {
+    display: none;
+}
+
 /* MOBILE */
 
 @media screen and (max-width: 736px) {
@@ -341,13 +387,19 @@ body {
         font-size: 1.1em;
     }
 
-    .cabinet-cards {
+    .cabinet-cards,
+    .cabinet-cards.three {
         grid-template-columns: 1fr;
         gap: 1em;
     }
 
-    .cabinet-cards article {
+    .cabinet-cards > article,
+    .cabinet-cards > article:last-child {
         padding: 1.2em;
+    }
+
+    #contest-prizes .cabinet-cards article .prize-extra {
+        margin-top: 0.8em;
     }
 
     .factline {
@@ -357,57 +409,5 @@ body {
     #titleBar .title {
         font-size: 0.78em;
         letter-spacing: 0.03em;
-    }
-}
-#intro > .title {
-    box-shadow: none;
-}
-
-#intro > .title::before,
-#intro > .title::after {
-    display: none;
-}
-
-/* Prizes & Feedback */
-
-#contest-prizes .cabinet-cards {
-    align-items: stretch;
-}
-
-#contest-prizes .cabinet-cards article {
-    display: flex;
-    flex-direction: column;
-    height: auto;
-    min-height: 0;
-    margin-bottom: 0;
-}
-
-#contest-prizes .cabinet-cards article p {
-    margin-bottom: 0.8em;
-}
-
-#contest-prizes .cabinet-cards article .prize-extra {
-    border-top: 1px solid rgba(56, 51, 49, 0.2);
-    padding-top: 0.9em;
-    margin-top: auto;
-    margin-bottom: 0;
-}
-
-#contest-prizes .prize-note {
-    margin-top: 1.5em;
-    margin-bottom: 0.6em;
-}
-
-#contest-prizes .prize-link {
-    margin-top: 0;
-    margin-bottom: 0;
-}
-
-/* Stack prize cards at narrower browser widths */
-
-@media screen and (max-width: 736px) {
-    #contest-prizes .cabinet-cards.three {
-        display: grid;
-        grid-template-columns: 1fr;
     }
 }
