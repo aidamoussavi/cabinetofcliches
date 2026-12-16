@@ -367,3 +367,47 @@ body {
 #intro > .title::after {
     display: none;
 }
+
+/* Prizes & Feedback */
+
+#contest-prizes .cabinet-cards {
+    align-items: stretch;
+}
+
+#contest-prizes .cabinet-cards article {
+    display: flex;
+    flex-direction: column;
+    height: auto;
+    min-height: 0;
+    margin-bottom: 0;
+}
+
+#contest-prizes .cabinet-cards article p {
+    margin-bottom: 0.8em;
+}
+
+#contest-prizes .cabinet-cards article .prize-extra {
+    border-top: 1px solid rgba(56, 51, 49, 0.2);
+    padding-top: 0.9em;
+    margin-top: auto;
+    margin-bottom: 0;
+}
+
+#contest-prizes .prize-note {
+    margin-top: 1.5em;
+    margin-bottom: 0.6em;
+}
+
+#contest-prizes .prize-link {
+    margin-top: 0;
+    margin-bottom: 0;
+}
+
+/* Stack prize cards at narrower browser widths */
+
+@media screen and (max-width: 736px) {
+    #contest-prizes .cabinet-cards.three {
+        display: grid;
+        grid-template-columns: 1fr;
+    }
+}
